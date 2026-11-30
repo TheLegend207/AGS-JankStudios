@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
     public float currentSpeed;
     public float lookSpeed = 2f;
     public float lookXLimit = 60f;
-    private float dashLastUsed;
+    
 
     public AudioClip dashSound;
     private AudioSource audioSource;
@@ -28,11 +28,17 @@ public class PlayerController : MonoBehaviour
     private bool isDashing = false;
     private bool canDash = true;
     private Vector3 dashDirection;
+    private float dashReadyTime;
+
+    public TMP_Text dashStatus;
+
+    public GameObject logBook;
+    private bool isLogBookOpen = false;
+    public GameObject[] hudElements;
 
     public int maxHealth = 100;
     public int currentHealth;
     public TMP_Text healthText;
-    public TMP_Text dashStatus;
 
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0f;
@@ -52,17 +58,70 @@ public class PlayerController : MonoBehaviour
             audioSource = gameObject.AddComponent<AudioSource>();
         }
 
+        if (logBook != null)
+        {
+            logBook.SetActive(false);
+        }
+
+        Time.timeScale = 1f;
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
         UpdateHealthUI();
+        UpdateDashUI();
     }
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            ToggleLogBook();
+        }
+
+        if (isLogBookOpen)
+        {
+            return;
+        }
+
         Movement();
         Look();
         UpdateDashUI();
+    }
+
+    private void ToggleLogBook()
+    {
+        isLogBookOpen = !isLogBookOpen;
+
+        if (logBook != null)
+        {
+            logBook.SetActive(isLogBookOpen);
+        }
+
+        foreach (GameObject ui in hudElements)
+        {
+            if (ui != null)
+            {
+                ui.SetActive(!isLogBookOpen);
+            }
+        }
+
+        if (isLogBookOpen)
+        {
+            Time.timeScale = 0f;
+            canMove = false;
+
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        else
+        {
+            Time.timeScale = 1f;
+            canMove = true;
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
     }
 
     private void Movement()
@@ -83,10 +142,6 @@ public class PlayerController : MonoBehaviour
         if (!canMove)
         {
             currentSpeed = 0f;
-        }
-        else if (isDashing)
-        {
-            currentSpeed = dashSpeed;
         }
         else
         {
@@ -133,7 +188,8 @@ public class PlayerController : MonoBehaviour
     {
         isDashing = true;
         canDash = false;
-        dashLastUsed = Time.time;
+
+        dashReadyTime = Time.time + dashDuration + dashCooldown;
 
         if (movement.magnitude > 0.1f)
         {
@@ -168,7 +224,7 @@ public class PlayerController : MonoBehaviour
             }
             else
             {
-                float cooldownLeft = Mathf.Max(0f, dashCooldown - (Time.time - dashLastUsed));
+                float cooldownLeft = Mathf.Max(0f, dashReadyTime - Time.time);
                 dashStatus.text = "Cooldown: " + cooldownLeft.ToString("F1") + "s";
             }
         }
@@ -222,6 +278,7 @@ public class PlayerController : MonoBehaviour
 
     private void Die()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
