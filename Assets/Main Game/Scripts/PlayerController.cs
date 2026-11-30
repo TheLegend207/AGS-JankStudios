@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -9,19 +10,29 @@ public class PlayerController : MonoBehaviour
 {
     public Camera playerCamera;
 
-    // Self-explainory
     public float walkSpeed = 10f;
     public float runSpeed = 15f;
+    public float dashSpeed = 25f;
+    public float dashDuration = 0.3f;
+    public float dashCooldown = 1f;
     public float jumpPower = 7f;
     public float gravity = 15f;
     public float currentSpeed;
     public float lookSpeed = 2f;
-    public float lookXLimit = 60f; // How far player can rotate up/down
+    public float lookXLimit = 60f;
+    private float dashLastUsed;
 
-    // Health related stuff
+    public AudioClip dashSound;
+    private AudioSource audioSource;
+
+    private bool isDashing = false;
+    private bool canDash = true;
+    private Vector3 dashDirection;
+
     public int maxHealth = 100;
     public int currentHealth;
     public TMP_Text healthText;
+    public TMP_Text dashStatus;
 
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0f;
@@ -34,6 +45,12 @@ public class PlayerController : MonoBehaviour
     {
         currentHealth = maxHealth;
         characterController = GetComponent<CharacterController>();
+        audioSource = GetComponent<AudioSource>();
+
+        if (audioSource == null)
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+        }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -43,52 +60,55 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-            Movement();
-            Look();
+        Movement();
+        Look();
+        UpdateDashUI();
     }
 
-    // Player movment 
     private void Movement()
     {
-
-        // Gets player's "wasd" input 
         float inputVertical = Input.GetAxis("Vertical");
         float inputHorizontal = Input.GetAxis("Horizontal");
 
-        // Gets player direction
         Vector3 forward = transform.TransformDirection(Vector3.forward);
         Vector3 right = transform.TransformDirection(Vector3.right);
 
-        // Allow player to combine verticle and horizontal input
         Vector3 movement = (forward * inputVertical) + (right * inputHorizontal);
 
-        // Prevents diagonal movement from being faster than normal movement
         if (movement.magnitude > 1f)
         {
             movement.Normalize();
         }
 
-        // Prevent player from moving
         if (!canMove)
         {
             currentSpeed = 0f;
         }
-
-        // Shift-walk
-        else if (Input.GetKey(KeyCode.LeftShift))
+        else if (isDashing)
         {
-            currentSpeed = runSpeed;
+            currentSpeed = dashSpeed;
         }
         else
         {
             currentSpeed = walkSpeed;
         }
 
-        // Apply horizontal movement on z and x axis
-        moveDirection.x = movement.x * currentSpeed;
-        moveDirection.z = movement.z * currentSpeed;
+        if (Input.GetKeyDown(KeyCode.LeftShift) && canDash && canMove)
+        {
+            StartCoroutine(Dash(movement));
+        }
 
-        // Jump
+        if (isDashing)
+        {
+            moveDirection.x = dashDirection.x * dashSpeed;
+            moveDirection.z = dashDirection.z * dashSpeed;
+        }
+        else
+        {
+            moveDirection.x = movement.x * currentSpeed;
+            moveDirection.z = movement.z * currentSpeed;
+        }
+
         if (Input.GetButton("Jump") && canMove && characterController.isGrounded)
         {
             moveDirection.y = jumpPower;
@@ -96,7 +116,6 @@ public class PlayerController : MonoBehaviour
 
         if (characterController.isGrounded)
         {
-            // Prevent player from continously falling 
             if (moveDirection.y < 0f)
             {
                 moveDirection.y = -2f;
@@ -104,35 +123,79 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // Apply gravity over time
             moveDirection.y -= gravity * Time.deltaTime;
         }
+
         characterController.Move(moveDirection * Time.deltaTime);
     }
 
-    //
+    private IEnumerator Dash(Vector3 movement)
+    {
+        isDashing = true;
+        canDash = false;
+        dashLastUsed = Time.time;
+
+        if (movement.magnitude > 0.1f)
+        {
+            dashDirection = movement.normalized;
+        }
+        else
+        {
+            dashDirection = transform.forward;
+        }
+
+        if (dashSound != null)
+        {
+            audioSource.PlayOneShot(dashSound);
+        }
+
+        yield return new WaitForSeconds(dashDuration);
+
+        isDashing = false;
+
+        yield return new WaitForSeconds(dashCooldown);
+
+        canDash = true;
+    }
+
+    private void UpdateDashUI()
+    {
+        if (dashStatus != null)
+        {
+            if (canDash)
+            {
+                dashStatus.text = "Dash Ready";
+            }
+            else
+            {
+                float cooldownLeft = Mathf.Max(0f, dashCooldown - (Time.time - dashLastUsed));
+                dashStatus.text = "Cooldown: " + cooldownLeft.ToString("F1") + "s";
+            }
+        }
+    }
+
     private void Look()
     {
-        // Stops function when player cannot move
         if (!canMove)
         {
             return;
         }
 
-        rotationX += -Input.GetAxis("Mouse Y") * lookSpeed; // Change verticle movement based on mouse speed
-        rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit); // Prevenets player from looking too far up/down
-        playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0f, 0f); // Rotate camera up/down
-        transform.rotation *= Quaternion.Euler(0f, Input.GetAxis("Mouse X") * lookSpeed, 0f); // Rotate player left/right
+        rotationX += -Input.GetAxis("Mouse Y") * lookSpeed;
+        rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
+        playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0f, 0f);
+        transform.rotation *= Quaternion.Euler(0f, Input.GetAxis("Mouse X") * lookSpeed, 0f);
     }
-
 
     public void TakeDamage(int damage)
     {
         currentHealth -= damage;
+
         if (currentHealth > maxHealth)
-        { 
-            currentHealth = maxHealth; 
+        {
+            currentHealth = maxHealth;
         }
+
         UpdateHealthUI();
 
         if (currentHealth <= 0)
@@ -162,4 +225,3 @@ public class PlayerController : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
-
