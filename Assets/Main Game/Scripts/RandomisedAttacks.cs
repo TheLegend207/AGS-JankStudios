@@ -381,33 +381,4 @@ public class RandomisedAttacks : MonoBehaviour
         Indicator5.SetActive(false);
         Indicator6.SetActive(false);
     }
-
-    void fireball()
-    {
-
-    }
-    void naturesFavour()
-    {
-
-    }
-    void taser()
-    {
-
-    }
-    void zap()
-    { 
-    
-    }
-    void vineWhip()
-    {
-
-    }
-    void tsunami()
-    {
-
-    }
-    void waterBomb()
-    {
-
-    }
 }
