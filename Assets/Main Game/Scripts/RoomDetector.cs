@@ -20,4 +20,12 @@ public class RoomDetector : MonoBehaviour
             minimap.SetInactiveRoom(roomNumber);
         }
     }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.CompareTag("Enemy") && other.CompareTag("Player"))
+        {
+            print("spawn the walls blud");
+        }
+    }
 }
