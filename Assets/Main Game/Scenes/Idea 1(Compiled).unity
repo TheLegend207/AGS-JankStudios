@@ -1732,9 +1732,6 @@ MonoBehaviour:
   playerController: {fileID: 291901830}
   readyToDrawCard: 0
   readyToUseCard: 0
-  generatedCardNumber: 0
-  numberKeyPressed: 0
-  cardIsEmpty: 0
   cards:
   - 1
   - 2
@@ -1757,11 +1754,11 @@ MonoBehaviour:
   manaRegenTimer: 0
   manaText: {fileID: 478572590}
   fireballMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
-  naturesFavourMat: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
-  taserMat: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
-  zapMat: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
-  vineWhipMat: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
-  tsunamiMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
+  naturesFavourMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
+  taserMat: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
+  zapMat: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
+  vineWhipMat: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
+  tsunamiMat: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
   waterBombMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
   emptyMat: {fileID: 2100000, guid: 2ea115905631bce43b51195b649e111c, type: 2}
   matTransfer: {fileID: 0}

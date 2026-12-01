@@ -15,15 +15,11 @@ public class RandomisedAttacks : MonoBehaviour
     [Header("Card Handling")]
     public bool readyToDrawCard;
     public bool readyToUseCard;
-    public int generatedCardNumber;
-    public int numberKeyPressed;
-    public bool cardIsEmpty;
     public string[] cards = { "1", "2", "3", "4", "5", "6"};
     public int drawRandomCard;
     public string selectedCard;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
 
-    [Header("Vard Visuals")]
+    [Header("Card Visuals")]
     public GameObject fireballCard;
     public GameObject naturesFavourCard;
     public GameObject taserCard;
@@ -32,14 +28,14 @@ public class RandomisedAttacks : MonoBehaviour
     public GameObject tsunamiCard;
     public GameObject waterBombCard;
 
-    [Header("Mana system")]
+    [Header("Mana System")]
     public int maxMana = 100;
     public int currentMana;
     public float manaRegen;
     public float manaRegenTimer;
     public TMP_Text manaText;
 
-    [Header("Armsleeve system")]
+    [Header("Armsleeve System")]
     public Material fireballMat;
     public Material naturesFavourMat;
     public Material taserMat;
@@ -53,14 +49,7 @@ public class RandomisedAttacks : MonoBehaviour
 
     void Start()
     {
-        readyToDrawCard = true;
-        readyToUseCard = false;
-        fireballCard.SetActive(false);
-        naturesFavourCard.SetActive(false);
-        taserCard.SetActive(false);
-        zapCard.SetActive(false);
-        vineWhipCard.SetActive(false);
-        tsunamiCard.SetActive(false);
+        ResetHand();
         currentMana = maxMana;
     }
 
@@ -95,50 +84,32 @@ public class RandomisedAttacks : MonoBehaviour
                 selectedCard = cards[drawRandomCard];
                 Debug.Log(selectedCard); //can remove after
                 UpdateManaUI();
-                switch (selectedCard)
-                {
-                    case "1":
-                        cardtest();
-                        fireballCard.SetActive(true);
-                        break;
-                    case "2":
-                        cardtest();
-                        naturesFavourCard.SetActive(true);
-                        break;
-                    case "3":
-                        cardtest();
-                        taserCard.SetActive(true);
-                        break;
-                    case "4":
-                        cardtest();
-                        zapCard.SetActive(true);
-                        break;
-                    case "5":
-                        cardtest();
-                        vineWhipCard.SetActive(true);
-                        break;
-                    case "6":
-                        cardtest();
-                        tsunamiCard.SetActive(true);
-                        break;
-                }
+                ShowSelectedCard();
             }
             //Drawing cards from armsleeve system
-            //  [TEMPORARILY DISABLED FOR REWRITING]
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
-                numberKeyPressed = 1;
+                matTransfer = armSleeveHandler.cardHolder1;
+                armSleeveHandler.cardHolder1 = emptyMat;
                 drawFromArm();
+                armSleeveHandler.updateSleeveCards();
+                ShowSelectedCard();
             }
             if (Input.GetKeyDown(KeyCode.Alpha2))
             {
-                numberKeyPressed = 2;
+                matTransfer = armSleeveHandler.cardHolder2;
+                armSleeveHandler.cardHolder2 = emptyMat;
                 drawFromArm();
+                armSleeveHandler.updateSleeveCards();
+                ShowSelectedCard();
             }
             if (Input.GetKeyDown(KeyCode.Alpha3))
             {
-                numberKeyPressed = 3;
+                matTransfer = armSleeveHandler.cardHolder3;
+                armSleeveHandler.cardHolder3 = emptyMat;
                 drawFromArm();
+                armSleeveHandler.updateSleeveCards();
+                ShowSelectedCard();
             }
         }
         //Card use system using switch case
@@ -146,35 +117,38 @@ public class RandomisedAttacks : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
-                cardtest();
-                print("clicked");
                 //Different effect based on which card is drawn (selectedCard)
-                //  [TO CHANGE SHOOT FUNCTION TO INDIVIDUAL CARD EFFECTS]
                 switch (selectedCard)
                 {
                     case "1":
-                        print("clicked1");
-                        Shoot();
+                        print("Fireball");
+                        Fireball();
+                        ResetHand();
                         break;
                     case "2":
-                        print("clicked2");
-                        Shoot();
+                        print("NaturesFavour");
+                        NaturesFavour();
+                        ResetHand();
                         break;
                     case "3":
-                        print("clicked3");
-                        Shoot();
+                        print("Taser");
+                        Taser();
+                        ResetHand();
                         break;
                     case "4":
-                        print("clicked4");
-                        Shoot();
+                        print("Zap");
+                        Zap();
+                        ResetHand();
                         break;
                     case "5":
-                        print("clicked5");
-                        Shoot();
+                        print("VineWhip");
+                        VineWhip();
+                        ResetHand();
                         break;
                     case "6":
-                        print("clicked6");
-                        Shoot();
+                        print("Tsunami");
+                        Tsunami();
+                        ResetHand();
                         break;
                 }
             }
@@ -183,215 +157,94 @@ public class RandomisedAttacks : MonoBehaviour
                 GetCardMaterial();
                 armSleeveHandler.cardHolder1 = matTransfer;
                 armSleeveHandler.updateSleeveCards();
+                ResetHand();
             }
             if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder2 = matTransfer;
                 armSleeveHandler.updateSleeveCards();
+                ResetHand();
             }
             if (Input.GetKeyDown(KeyCode.Alpha3))
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder3 = matTransfer;
                 armSleeveHandler.updateSleeveCards();
+                ResetHand();
             }
+        }
+    }
+    void drawFromArm()
+    {
+        readyToDrawCard = false;
+        readyToUseCard = true;
+        currentMana -= 10;
+        if (matTransfer == fireballMat)
+        {
+            selectedCard = "1";
+        }
+        else if (matTransfer == naturesFavourMat)
+        {
+            selectedCard = "2";
+        }
+        else if (matTransfer == taserMat)
+        {
+            selectedCard = "3";
+        }
+        else if (matTransfer == zapMat)
+        {
+            selectedCard = "4";
+        }
+        else if (matTransfer == vineWhipMat)
+        {
+            selectedCard = "5";
+        }
+        else if (matTransfer == tsunamiMat)
+        {
+            selectedCard = "6";
+        }
+        else if (matTransfer == waterBombMat)
+        {
+            selectedCard = "7";
+        }
 
-            //Store cards in armsleeve system
-            //  [TEMPORARILY DISABLED FOR REWRITING]
-            else if (readyToUseCard == true && generatedCardNumber == 1 || readyToUseCard == true && generatedCardNumber == 3)
-            {
-                if (Input.GetKeyDown(KeyCode.Alpha1))
-                {
-                    updateCard1();
-                    print("Replaced Card 1");
-                    ResetHand();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha2))
-                {
-                    updateCard2();
-                    print("Replaced Card 2");
-                    ResetHand();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha3))
-                {
-                    updateCard3();
-                    print("Replaced Card 3");
-                    ResetHand();
-                }
-            }
-            else if (readyToUseCard == true && generatedCardNumber == 2)
-            {
-                if (Input.GetKeyDown(KeyCode.Alpha1))
-                {
-                    updateCard1();
-                    print("Replaced Card 1");
-                    ResetHand();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha2))
-                {
-                    updateCard2();
-                    print("Replaced Card 2");
-                    ResetHand();
-                }
-                else if (Input.GetKeyDown(KeyCode.Alpha3))
-                {
-                    updateCard3();
-                    print("Replaced Card 3");
-                    ResetHand();
-                }
-            }
-        }
-        //Basic shoot function
-        //  [TO BE REPALCED WITH INDIVIDUAL CARD EFFECT FUNCTIONS]
-        void Shoot()
+    }
+    void ShowSelectedCard()
+    {
+        switch (selectedCard)
         {
-            GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
-            Rigidbody rb = projectile.GetComponent<Rigidbody>();
-            rb.linearVelocity = shootPoint.forward * projectileSpeed;
-            readyToDrawCard = true;
-            readyToUseCard = false;
-            Heal();
+            case "1":
+                fireballCard.SetActive(true);
+                break;
+            case "2":
+                naturesFavourCard.SetActive(true);
+                break;
+            case "3":
+                taserCard.SetActive(true);
+                break;
+            case "4":
+                zapCard.SetActive(true);
+                break;
+            case "5":
+                vineWhipCard.SetActive(true);
+                break;
+            case "6":
+                tsunamiCard.SetActive(true);
+                break;
         }
-        //Basic heal function
-        // [TEMPORARILY DISABLED FOR REWRITING]
-        void Heal()
-        {
-            playerController.TakeDamage(-10);
-            UpdateManaUI();
-        }
-        //  [TEMPORARILY DISABLED FOR REWRITING]
-        void ResetHand()
-        {
-            readyToDrawCard = true;
-            readyToUseCard = false;
-            fireballCard.SetActive(false);
-            naturesFavourCard.SetActive(false);
-            taserCard.SetActive(false);
-        }
-        //  [TEMPORARILY DISABLED FOR REWRITING]
-        void updateCard1()
-        {
-            switch (generatedCardNumber)
-            {
-                case 1:
-                   // armSleeveHandler.cardHolder1 = cardRed;
-                    break;
-                case 2:
-                    //armSleeveHandler.cardHolder1 = cardGreen;
-                    break;
-                case 3:
-                    //armSleeveHandler.cardHolder1 = cardYellow;
-                    break;
-            }
-            armSleeveHandler.updateSleeveCards();
-        }
-        //  [TEMPORARILY DISABLED FOR REWRITING]
-        void updateCard2()
-        {
-            switch (generatedCardNumber)
-            {
-                case 1:
-                   // armSleeveHandler.cardHolder2 = cardRed;
-                    break;
-                case 2:
-                    //armSleeveHandler.cardHolder2 = cardGreen;
-                    break;
-                case 3:
-                    //armSleeveHandler.cardHolder2 = cardYellow;
-                    break;
-            }
-            armSleeveHandler.updateSleeveCards();
-        }
-        //  [TEMPORARILY DISABLED FOR REWRITING]
-        void updateCard3()
-        {
-            switch (generatedCardNumber)
-            {
-                case 1:
-                    //armSleeveHandler.cardHolder3 = cardRed;
-                    break;
-                case 2:
-                   // armSleeveHandler.cardHolder3 = cardGreen;
-                    break;
-                case 3:
-                   // armSleeveHandler.cardHolder3 = cardYellow;
-                    break;
-            }
-            armSleeveHandler.updateSleeveCards();
-        }
-        //  [TEMPORARILY DISABLED FOR REWRITING]
-        void drawFromArm()
-        {
-            if (numberKeyPressed < 1 || numberKeyPressed > 3)
-                return;
-            switch (numberKeyPressed)
-            {
-                case 1:
-                 //   if (armSleeveHandler.cardHolder1 == cardRed)
-                    {
-                        generatedCardNumber = 1;
-                    //    armSleeveHandler.cardHolder1 = cardEmpty;
-                        break;
-                    }
-                  //  else if (armSleeveHandler.cardHolder1 == cardGreen)
-                    {
-                        generatedCardNumber = 2;
-                   //     armSleeveHandler.cardHolder1 = cardEmpty;
-                        break;
-                    }
-                   // else if (armSleeveHandler.cardHolder1 == cardYellow)
-                    {
-                        generatedCardNumber = 3;
-                   //     armSleeveHandler.cardHolder1 = cardEmpty;
-                        break;
-                    }
-                 //   else
-                        break;
-                case 2:
-                   // if (armSleeveHandler.cardHolder2 == cardRed)
-                    {
-                        generatedCardNumber = 1;
-                    //    armSleeveHandler.cardHolder2 = cardEmpty;
-                        break;
-                    }
-                 //   else if (armSleeveHandler.cardHolder2 == cardGreen)
-                    {
-                        generatedCardNumber = 2;
-                  //      armSleeveHandler.cardHolder2 = cardEmpty;
-                        break;
-                    }
-                 //   else if (armSleeveHandler.cardHolder2 == cardYellow)
-                    {
-                        generatedCardNumber = 3;
-                  //      armSleeveHandler.cardHolder2 = cardEmpty;
-                        break;
-                    }
-                 //   else
-                        break;
-                case 3:
-                 //   if (armSleeveHandler.cardHolder3 == cardRed)
-                    {
-                        generatedCardNumber = 1;
-                 //       armSleeveHandler.cardHolder3 = cardEmpty;
-                        break;
-                    }
-                 //   else if (armSleeveHandler.cardHolder3 == cardGreen)
-                    {
-                        generatedCardNumber = 2;
-                 //       armSleeveHandler.cardHolder3 = cardEmpty;
-                        break;
-                    }
-                //    else if (armSleeveHandler.cardHolder3 == cardYellow)
-                    {
-                        generatedCardNumber = 3;
-                 //       armSleeveHandler.cardHolder3 = cardEmpty;
-                        break;
-                    }
-                //    else
-                        break;
-            }
-        }
+    }
+    //  [TEMPORARILY DISABLED FOR REWRITING]
+    void ResetHand()
+    {
+        readyToDrawCard = true;
+        readyToUseCard = false;
+        fireballCard.SetActive(false);
+        naturesFavourCard.SetActive(false);
+        taserCard.SetActive(false);
+        zapCard.SetActive(false);
+        vineWhipCard.SetActive(false);
+        tsunamiCard.SetActive(false);
     }
     //Update visual mana indicator on screen
     private void UpdateManaUI()
@@ -402,15 +255,7 @@ public class RandomisedAttacks : MonoBehaviour
         }
     }
     // [TEST FUNCTION]
-    void cardtest()
-    {
-        fireballCard.SetActive(false);
-        naturesFavourCard.SetActive(false);
-        taserCard.SetActive(false);
-        zapCard.SetActive(false);
-        vineWhipCard.SetActive(false);
-        tsunamiCard.SetActive(false);
-    }
+
     void GetCardMaterial()
     {
         switch (selectedCard)
@@ -436,32 +281,52 @@ public class RandomisedAttacks : MonoBehaviour
         }
     }
 
-    void fireball()
+    void Fireball()
     {
-
+        GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
     }
-    void naturesFavour()
+    void NaturesFavour()
     {
-
+        playerController.TakeDamage(-10);
+        UpdateManaUI();
+        ResetHand();
     }
-    void taser()
+    void Taser()
     {
-
+        GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
     }
-    void zap()
-    { 
-    
-    }
-    void vineWhip()
+    void Zap()
     {
-
+        GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
     }
-    void tsunami()
+    void VineWhip()
     {
-
+        GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
     }
-    void waterBomb()
+    void Tsunami()
     {
-
+        GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
+    }
+    void WaterBomb()
+    {
+        GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
+        Rigidbody rb = projectile.GetComponent<Rigidbody>();
+        rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
     }
 }
