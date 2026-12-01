@@ -1733,17 +1733,6 @@ MonoBehaviour:
   readyToDrawCard: 0
   readyToUseCard: 0
   generatedCardNumber: 0
-  Indicator1: {fileID: 1721743290}
-  Indicator2: {fileID: 801337692}
-  Indicator3: {fileID: 514088405}
-  Indicator4: {fileID: 1794307577}
-  Indicator5: {fileID: 1949774648}
-  Indicator6: {fileID: 1212603955}
-  cardRed: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
-  cardGreen: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
-  cardYellow: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
-  cardEmpty: {fileID: 2100000, guid: 2ea115905631bce43b51195b649e111c, type: 2}
-  armSleeveHandler: {fileID: 348041931}
   numberKeyPressed: 0
   cardIsEmpty: 0
   cards:
@@ -1755,11 +1744,28 @@ MonoBehaviour:
   - 6
   drawRandomCard: 0
   selectedCard: 
+  fireballCard: {fileID: 1721743290}
+  naturesFavourCard: {fileID: 801337692}
+  taserCard: {fileID: 514088405}
+  zapCard: {fileID: 1794307577}
+  vineWhipCard: {fileID: 1949774648}
+  tsunamiCard: {fileID: 1212603955}
+  waterBombCard: {fileID: 0}
   maxMana: 100
   currentMana: 0
   manaRegen: 1
   manaRegenTimer: 0
   manaText: {fileID: 478572590}
+  fireballMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
+  naturesFavourMat: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
+  taserMat: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
+  zapMat: {fileID: 2100000, guid: 269eaf4da8157c34f9b11d3b1ddc637b, type: 2}
+  vineWhipMat: {fileID: 2100000, guid: fc0a6776d5c7c5741ade006e3a5a0f11, type: 2}
+  tsunamiMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
+  waterBombMat: {fileID: 2100000, guid: 492b3494281429c468c4a43668afdacf, type: 2}
+  emptyMat: {fileID: 2100000, guid: 2ea115905631bce43b51195b649e111c, type: 2}
+  matTransfer: {fileID: 0}
+  armSleeveHandler: {fileID: 348041931}
 --- !u!4 &291901829 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8085759450354599319, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
