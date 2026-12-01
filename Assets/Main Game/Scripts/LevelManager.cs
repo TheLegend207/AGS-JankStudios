@@ -8,7 +8,7 @@ public class LevelManager : MonoBehaviour
 
     void Start()
     {
-        currentCurrency = 0;
+        currentCurrency = 1000;
         UpdateCurrencyUI();
     }
 
