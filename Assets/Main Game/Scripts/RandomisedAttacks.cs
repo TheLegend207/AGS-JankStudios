@@ -77,16 +77,19 @@ public class RandomisedAttacks : MonoBehaviour
         {
             if (Input.GetMouseButtonDown(0))
             {
+                //Consumes mana and moves to card drawn phase
                 readyToDrawCard = false;
                 readyToUseCard = true;
                 currentMana -= 10;
+                //Draws a random number from the array length, then draws the card name + info for that selected number
                 drawRandomCard = Random.Range(0, cards.Length);
                 selectedCard = cards[drawRandomCard];
                 Debug.Log(selectedCard); //can remove after
                 UpdateManaUI();
                 ShowSelectedCard();
             }
-            //Drawing cards from armsleeve system
+            //Drawing cards from armsleeve system by pressing 1,2 or 3
+            //matTransfer is a variable used for storing and retrieving materials between armsleevehandler and this script
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 matTransfer = armSleeveHandler.cardHolder1;
@@ -112,12 +115,12 @@ public class RandomisedAttacks : MonoBehaviour
                 ShowSelectedCard();
             }
         }
-        //Card use system using switch case
+        //Card use system using switch case / if statements to produce different effects based on the current card
         else if (readyToUseCard == true)
         {
             if (Input.GetMouseButtonDown(0))
             {
-                //Different effect based on which card is drawn (selectedCard)
+                //Different effect when using the card based on which card is drawn (selectedCard)
                 switch (selectedCard)
                 {
                     case "1":
@@ -152,6 +155,7 @@ public class RandomisedAttacks : MonoBehaviour
                         break;
                 }
             }
+            //Storing of cards in armsleeve slot 1, 2 and 3
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 GetCardMaterial();
@@ -159,14 +163,14 @@ public class RandomisedAttacks : MonoBehaviour
                 armSleeveHandler.updateSleeveCards();
                 ResetHand();
             }
-            if (Input.GetKeyDown(KeyCode.Alpha2))
+            else if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder2 = matTransfer;
                 armSleeveHandler.updateSleeveCards();
                 ResetHand();
             }
-            if (Input.GetKeyDown(KeyCode.Alpha3))
+            else if (Input.GetKeyDown(KeyCode.Alpha3))
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder3 = matTransfer;
@@ -175,6 +179,8 @@ public class RandomisedAttacks : MonoBehaviour
             }
         }
     }
+    //Uses matTransfer variable to determine which card is stored in the armsleeve slot
+    //Consumes mana to draw and moves to card drawn phase
     void drawFromArm()
     {
         readyToDrawCard = false;
@@ -210,6 +216,7 @@ public class RandomisedAttacks : MonoBehaviour
         }
 
     }
+    //Shows different card designs for each card using a switch case for each card
     void ShowSelectedCard()
     {
         switch (selectedCard)
@@ -234,7 +241,7 @@ public class RandomisedAttacks : MonoBehaviour
                 break;
         }
     }
-    //  [TEMPORARILY DISABLED FOR REWRITING]
+    //Resets the hand by hiding the card designs and returning to no card drawn phase
     void ResetHand()
     {
         readyToDrawCard = true;
@@ -254,8 +261,8 @@ public class RandomisedAttacks : MonoBehaviour
             manaText.text = "" + currentMana;
         }
     }
-    // [TEST FUNCTION]
-
+    //Retrieves the material infomation for currently drawn card (selectedCard)
+    //Applies the material infomation to matTransfer variable to reference armsleevehandler script
     void GetCardMaterial()
     {
         switch (selectedCard)
@@ -281,6 +288,7 @@ public class RandomisedAttacks : MonoBehaviour
         }
     }
 
+    //Card functions
     void Fireball()
     {
         GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
