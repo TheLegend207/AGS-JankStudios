@@ -27,6 +27,8 @@ public class RandomisedAttacks : MonoBehaviour
     public GameObject vineWhipCard;
     public GameObject tsunamiCard;
     public GameObject waterBombCard;
+    public GameObject fireWallCard;
+    public GameObject flamethrowerCard;
 
     [Header("Mana System")]
     public int maxMana = 100;
@@ -43,6 +45,8 @@ public class RandomisedAttacks : MonoBehaviour
     public Material vineWhipMat;
     public Material tsunamiMat;
     public Material waterBombMat;
+    public Material fireWallMat;
+    public Material flamethrowerMat;
     public Material emptyMat;
     public Material matTransfer;
     public ArmSleeveHandler armSleeveHandler;
@@ -147,6 +151,21 @@ public class RandomisedAttacks : MonoBehaviour
                         Tsunami();
                         ResetHand();
                         break;
+                    case "7":
+                        print("Water Bomb");
+                        WaterBomb();
+                        ResetHand();
+                        break;
+                    case "8":
+                        print("Fire Wall");
+                        FireWall();
+                        ResetHand();
+                        break;
+                    case "9":
+                        print("Flamethrower");
+                        Flamethrower();
+                        ResetHand();
+                        break;
                 }
             }
             //Storing of cards in armsleeve slot 1, 2 and 3
@@ -212,6 +231,14 @@ public class RandomisedAttacks : MonoBehaviour
         {
             selectedCard = "7";
         }
+        else if (matTransfer == fireWallMat)
+        {
+            selectedCard = "8";
+        }
+        else if (matTransfer == flamethrowerMat)
+        {
+            selectedCard = "9";
+        }
         armSleeveHandler.updateSleeveCards();
         ShowSelectedCard();
     }
@@ -238,6 +265,15 @@ public class RandomisedAttacks : MonoBehaviour
             case "6":
                 tsunamiCard.SetActive(true);
                 break;
+            case "7":
+                waterBombCard.SetActive(true);
+                break;
+            case "8":
+                fireWallCard.SetActive(true);
+                break;
+            case "9":
+                flamethrowerCard.SetActive(true);
+                break;
         }
     }
     //Resets the hand by hiding the card designs and returning to no card drawn phase
@@ -251,6 +287,9 @@ public class RandomisedAttacks : MonoBehaviour
         zapCard.SetActive(false);
         vineWhipCard.SetActive(false);
         tsunamiCard.SetActive(false);
+        waterBombCard.SetActive(false);
+        fireWallCard.SetActive(false);
+        flamethrowerCard.SetActive(false);
     }
     //Update visual mana indicator on screen
     private void UpdateManaUI()
@@ -283,6 +322,15 @@ public class RandomisedAttacks : MonoBehaviour
                 break;
             case "6":
                 matTransfer = tsunamiMat;
+                break;
+            case "7":
+                matTransfer = waterBombMat;
+                break;
+            case "8":
+                matTransfer = fireWallMat;
+                break;
+            case "9":
+                matTransfer = flamethrowerMat;
                 break;
         }
     }
@@ -334,6 +382,14 @@ public class RandomisedAttacks : MonoBehaviour
         GameObject projectile = Instantiate(projectilePrefab, shootPoint.position, shootPoint.rotation);
         Rigidbody rb = projectile.GetComponent<Rigidbody>();
         rb.linearVelocity = shootPoint.forward * projectileSpeed;
+        ResetHand();
+    }
+    void FireWall()
+    {
+        ResetHand();
+    }
+    void Flamethrower()
+    {
         ResetHand();
     }
 }

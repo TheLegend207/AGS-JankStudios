@@ -10,6 +10,7 @@ public class ArmSleeveHandler : MonoBehaviour
     public Material cardHolder3;
     public Material cardHolder2;
     public Material cardHolder1;
+    public Renderer test;
 
     private SkinnedMeshRenderer meshRenderer;
 
@@ -30,7 +31,8 @@ public class ArmSleeveHandler : MonoBehaviour
         sleeveMaterials[3] = cardHolder2;
         sleeveMaterials[4] = cardHolder1;
 
-        meshRenderer.materials = sleeveMaterials;
+        meshRenderer.sharedMaterials = sleeveMaterials;
+        test.material = leather;
     }
     // Update is called once per frame
     void Update()
@@ -48,6 +50,6 @@ public class ArmSleeveHandler : MonoBehaviour
         sleeveMaterials[3] = cardHolder2;
         sleeveMaterials[4] = cardHolder1;
 
-        meshRenderer.materials = sleeveMaterials;
+        meshRenderer.sharedMaterials = sleeveMaterials;
     }
 }
