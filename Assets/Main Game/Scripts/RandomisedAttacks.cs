@@ -95,24 +95,18 @@ public class RandomisedAttacks : MonoBehaviour
                 matTransfer = armSleeveHandler.cardHolder1;
                 armSleeveHandler.cardHolder1 = emptyMat;
                 drawFromArm();
-                armSleeveHandler.updateSleeveCards();
-                ShowSelectedCard();
             }
             if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 matTransfer = armSleeveHandler.cardHolder2;
                 armSleeveHandler.cardHolder2 = emptyMat;
                 drawFromArm();
-                armSleeveHandler.updateSleeveCards();
-                ShowSelectedCard();
             }
             if (Input.GetKeyDown(KeyCode.Alpha3))
             {
                 matTransfer = armSleeveHandler.cardHolder3;
                 armSleeveHandler.cardHolder3 = emptyMat;
                 drawFromArm();
-                armSleeveHandler.updateSleeveCards();
-                ShowSelectedCard();
             }
         }
         //Card use system using switch case / if statements to produce different effects based on the current card
@@ -183,6 +177,10 @@ public class RandomisedAttacks : MonoBehaviour
     //Consumes mana to draw and moves to card drawn phase
     void drawFromArm()
     {
+        if( matTransfer == emptyMat)
+        {
+            return;        
+        }
         readyToDrawCard = false;
         readyToUseCard = true;
         currentMana -= 10;
@@ -214,7 +212,8 @@ public class RandomisedAttacks : MonoBehaviour
         {
             selectedCard = "7";
         }
-
+        armSleeveHandler.updateSleeveCards();
+        ShowSelectedCard();
     }
     //Shows different card designs for each card using a switch case for each card
     void ShowSelectedCard()
