@@ -4,13 +4,14 @@ public class ShopManager : MonoBehaviour
 {
     public GameObject mainUI;
     public GameObject shopPanel;
-
+    public GameObject interactText;
     private bool playerInRange = false;
     private bool isShopOpen = false;
 
     void Start()
     {
         shopPanel.SetActive(false);
+        interactText.SetActive(false);
         mainUI.SetActive(true);
     }
 
@@ -35,6 +36,7 @@ public class ShopManager : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = true;
+            interactText.SetActive(true);
         }
     }
 
@@ -43,11 +45,13 @@ public class ShopManager : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             playerInRange = false;
+            interactText.SetActive(false);
         }
 
         if (isShopOpen)
         {
             CloseShop();
+            interactText.SetActive(false);
         }
     }
 
@@ -58,6 +62,7 @@ public class ShopManager : MonoBehaviour
         shopPanel.SetActive(true);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        interactText.SetActive(false);
     }
 
     public void CloseShop()
@@ -67,5 +72,6 @@ public class ShopManager : MonoBehaviour
         shopPanel.SetActive(false);
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        interactText.SetActive(true);
     }
 }
