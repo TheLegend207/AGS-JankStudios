@@ -5,34 +5,23 @@ using UnityEngine.Animations;
 public class ArmSleeveHandler : MonoBehaviour
 {
     [Header("Materials")]
-    public Material leather;
-    public Material metal;
-    public Material cardHolder3;
-    public Material cardHolder2;
     public Material cardHolder1;
-    public Renderer test;
+    public Material cardHolder2;
+    public Material cardHolder3;
 
-    private SkinnedMeshRenderer meshRenderer;
+    [Header("Renderers")]
+    public Renderer cardHolder1Renderer;
+    public Renderer cardHolder2Renderer;
+    public Renderer cardHolder3Renderer;
 
     public RandomisedAttacks randomisedAttacks;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        meshRenderer = GetComponent<SkinnedMeshRenderer>();
-        cardHolder1 = leather;
-        cardHolder2 = leather;
-        cardHolder3 = leather;
-
-        Material[] sleeveMaterials = new Material[5];
-
-        sleeveMaterials[0] = leather;
-        sleeveMaterials[1] = metal;
-        sleeveMaterials[2] = cardHolder3;
-        sleeveMaterials[3] = cardHolder2;
-        sleeveMaterials[4] = cardHolder1;
-
-        meshRenderer.sharedMaterials = sleeveMaterials;
-        test.material = leather;
+        cardHolder1 = randomisedAttacks.emptyMat;
+        cardHolder2 = randomisedAttacks.emptyMat;
+        cardHolder3 = randomisedAttacks.emptyMat;
+        UpdateSleeveCards();
     }
     // Update is called once per frame
     void Update()
@@ -40,16 +29,10 @@ public class ArmSleeveHandler : MonoBehaviour
 
     }
 
-    public void updateSleeveCards()
+    public void UpdateSleeveCards()
     {
-        Material[] sleeveMaterials = new Material[5];
-
-        sleeveMaterials[0] = leather;
-        sleeveMaterials[1] = metal;
-        sleeveMaterials[2] = cardHolder3;
-        sleeveMaterials[3] = cardHolder2;
-        sleeveMaterials[4] = cardHolder1;
-
-        meshRenderer.sharedMaterials = sleeveMaterials;
+        cardHolder1Renderer.material = cardHolder1;
+        cardHolder2Renderer.material = cardHolder2;
+        cardHolder3Renderer.material = cardHolder3;
     }
 }

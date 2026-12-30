@@ -173,21 +173,21 @@ public class RandomisedAttacks : MonoBehaviour
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder1 = matTransfer;
-                armSleeveHandler.updateSleeveCards();
+                armSleeveHandler.UpdateSleeveCards();
                 ResetHand();
             }
             else if (Input.GetKeyDown(KeyCode.Alpha2))
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder2 = matTransfer;
-                armSleeveHandler.updateSleeveCards();
+                armSleeveHandler.UpdateSleeveCards();
                 ResetHand();
             }
             else if (Input.GetKeyDown(KeyCode.Alpha3))
             {
                 GetCardMaterial();
                 armSleeveHandler.cardHolder3 = matTransfer;
-                armSleeveHandler.updateSleeveCards();
+                armSleeveHandler.UpdateSleeveCards();
                 ResetHand();
             }
         }
@@ -239,7 +239,7 @@ public class RandomisedAttacks : MonoBehaviour
         {
             selectedCard = "9";
         }
-        armSleeveHandler.updateSleeveCards();
+        armSleeveHandler.UpdateSleeveCards();
         ShowSelectedCard();
     }
     //Shows different card designs for each card using a switch case for each card
