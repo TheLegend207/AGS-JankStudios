@@ -38,7 +38,7 @@ public class PlayerController : MonoBehaviour
     // Player health
     public int maxHealth = 100;
     public int currentHealth;
-    public Image healthBarFill;
+    public Image healthBar;
     public GameObject highHealthSprite;
     public GameObject lowHealthSprite;
     [Range(0f, 1f)]
@@ -267,9 +267,9 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateHealthUI()
     {
-        healthBarFill.fillAmount = (float)currentHealth / maxHealth;
-        highHealthSprite.SetActive(healthBarFill.fillAmount > lowHealthPercent);
-        lowHealthSprite.SetActive(healthBarFill.fillAmount <= lowHealthPercent);
+        healthBar.fillAmount = (float)currentHealth / maxHealth;
+        highHealthSprite.SetActive(healthBar.fillAmount > lowHealthPercent);
+        lowHealthSprite.SetActive(healthBar.fillAmount <= lowHealthPercent);
     }
 
     private void OnTriggerEnter(Collider other)

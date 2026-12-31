@@ -1,8 +1,5 @@
-using System.Collections;
-using TMPro;
-using Unity.VisualScripting;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RandomisedAttacks : MonoBehaviour
 {
@@ -35,7 +32,8 @@ public class RandomisedAttacks : MonoBehaviour
     public int currentMana;
     public float manaRegen;
     public float manaRegenTimer;
-    public TMP_Text manaText;
+    public Image manaBar;
+
 
     [Header("Armsleeve System")]
     public Material fireballMat;
@@ -53,6 +51,7 @@ public class RandomisedAttacks : MonoBehaviour
 
     void Start()
     {
+        UpdateManaUI();
         ResetHand();
         currentMana = maxMana;
     }
@@ -294,10 +293,7 @@ public class RandomisedAttacks : MonoBehaviour
     //Update visual mana indicator on screen
     private void UpdateManaUI()
     {
-        if (manaText != null)
-        {
-            manaText.text = "" + currentMana;
-        }
+        manaBar.fillAmount = (float)currentMana / maxMana;
     }
     //Retrieves the material infomation for currently drawn card (selectedCard)
     //Applies the material infomation to matTransfer variable to reference armsleevehandler script
