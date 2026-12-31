@@ -4344,13 +4344,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 894842966}
     - target: {fileID: 1853166495708226503, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
+      propertyPath: lowHealthPercent
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1853166495708226503, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: hudElements.Array.size
       value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 1853166495708226503, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: 'hudElements.Array.data[0]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 750393447}
     - target: {fileID: 1853166495708226503, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: 'hudElements.Array.data[1]'
       value: 
@@ -4358,7 +4362,7 @@ PrefabInstance:
     - target: {fileID: 1853166495708226503, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: 'hudElements.Array.data[2]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1820322842}
     - target: {fileID: 1853166495708226503, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: 'hudElements.Array.data[3]'
       value: 
@@ -9954,7 +9958,7 @@ GameObject:
   - component: {fileID: 1212603958}
   - component: {fileID: 1212603957}
   m_Layer: 5
-  m_Name: taser indicator
+  m_Name: Taser indicator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

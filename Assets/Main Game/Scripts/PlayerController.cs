@@ -52,6 +52,8 @@ public class PlayerController : MonoBehaviour
 
     private bool canMove = true;
 
+    public bool shieldActive;
+
     private void Start()
     {
         currentHealth = maxHealth;
@@ -250,15 +252,22 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
-        currentHealth -= damage;
-
         if (currentHealth > maxHealth)
         {
             currentHealth = maxHealth;
+            UpdateHealthUI();
         }
 
-        UpdateHealthUI();
-
+        if (shieldActive == true)
+        {
+            shieldActive = false;
+            return;
+        }
+        else if (shieldActive == false)
+        {
+            currentHealth -= damage;
+            UpdateHealthUI();
+        }
         if (currentHealth <= 0)
         {
             Die();

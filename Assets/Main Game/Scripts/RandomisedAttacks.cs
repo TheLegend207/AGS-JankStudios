@@ -195,13 +195,15 @@ public class RandomisedAttacks : MonoBehaviour
     //Consumes mana to draw and moves to card drawn phase
     void drawFromArm()
     {
-        if( matTransfer == emptyMat)
+        if(matTransfer == emptyMat)
         {
             return;        
         }
         readyToDrawCard = false;
         readyToUseCard = true;
+        //CONSIDER REMOVING MANA COST FOR DRAWING FROM ARM
         currentMana -= 10;
+        //----------------------------------------
         if (matTransfer == fireballMat)
         {
             selectedCard = "1";
@@ -382,6 +384,7 @@ public class RandomisedAttacks : MonoBehaviour
     }
     void FireWall()
     {
+        playerController.shieldActive = true;
         ResetHand();
     }
     void Flamethrower()

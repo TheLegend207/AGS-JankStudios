@@ -77,8 +77,8 @@ public class ShopManager : MonoBehaviour
         isShopOpen = false;
         mainUI.SetActive(true);
         shopPanel.SetActive(false);
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
         interactText.SetActive(true);
         randomisedAttacks.enabled = true;
     }
