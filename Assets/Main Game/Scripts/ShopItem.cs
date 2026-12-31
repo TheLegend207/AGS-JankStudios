@@ -10,6 +10,9 @@ public class ShopItem : MonoBehaviour
     public TMP_Text priceText;
     private Color originalColor;
 
+    public int cardNumber;
+    public ShopManager shopManager;
+
     void Start()
     {
         originalColor = priceText.color;
@@ -21,6 +24,11 @@ public class ShopItem : MonoBehaviour
         {
             levelManager.AddCurrency(-itemPrice);
             gameObject.SetActive(false);
+
+            if (cardNumber > 0)
+            {
+                shopManager.OpenReplacePanel(cardNumber);
+            }
         }
         else
         {

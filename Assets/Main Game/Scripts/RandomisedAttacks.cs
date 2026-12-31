@@ -51,9 +51,9 @@ public class RandomisedAttacks : MonoBehaviour
 
     void Start()
     {
+        currentMana = maxMana;
         UpdateManaUI();
         ResetHand();
-        currentMana = maxMana;
     }
 
     // Update is called once per frame
@@ -131,8 +131,8 @@ public class RandomisedAttacks : MonoBehaviour
                         ResetHand();
                         break;
                     case "3":
-                        print("Taser");
-                        Taser();
+                        print("Water Bomb");
+                        WaterBomb();
                         ResetHand();
                         break;
                     case "4":
@@ -146,18 +146,18 @@ public class RandomisedAttacks : MonoBehaviour
                         ResetHand();
                         break;
                     case "6":
-                        print("Tsunami");
-                        Tsunami();
+                        print("Fire Wall");
+                        FireWall();
                         ResetHand();
                         break;
                     case "7":
-                        print("Water Bomb");
-                        WaterBomb();
+                        print("Taser");
+                        Taser();
                         ResetHand();
                         break;
                     case "8":
-                        print("Fire Wall");
-                        FireWall();
+                        print("Tsunami");
+                        Tsunami();
                         ResetHand();
                         break;
                     case "9":
@@ -210,7 +210,7 @@ public class RandomisedAttacks : MonoBehaviour
         {
             selectedCard = "2";
         }
-        else if (matTransfer == taserMat)
+        else if (matTransfer == waterBombMat)
         {
             selectedCard = "3";
         }
@@ -222,15 +222,15 @@ public class RandomisedAttacks : MonoBehaviour
         {
             selectedCard = "5";
         }
-        else if (matTransfer == tsunamiMat)
+        else if (matTransfer == fireWallMat)
         {
             selectedCard = "6";
         }
-        else if (matTransfer == waterBombMat)
+        else if (matTransfer == taserMat)
         {
             selectedCard = "7";
         }
-        else if (matTransfer == fireWallMat)
+        else if (matTransfer == tsunamiMat)
         {
             selectedCard = "8";
         }
@@ -253,7 +253,7 @@ public class RandomisedAttacks : MonoBehaviour
                 naturesFavourCard.SetActive(true);
                 break;
             case "3":
-                taserCard.SetActive(true);
+                waterBombCard.SetActive(true);
                 break;
             case "4":
                 zapCard.SetActive(true);
@@ -262,13 +262,13 @@ public class RandomisedAttacks : MonoBehaviour
                 vineWhipCard.SetActive(true);
                 break;
             case "6":
-                tsunamiCard.SetActive(true);
+                fireWallCard.SetActive(true);
                 break;
             case "7":
-                waterBombCard.SetActive(true);
+                taserCard.SetActive(true);
                 break;
             case "8":
-                fireWallCard.SetActive(true);
+                tsunamiCard.SetActive(true);
                 break;
             case "9":
                 flamethrowerCard.SetActive(true);
@@ -308,7 +308,7 @@ public class RandomisedAttacks : MonoBehaviour
                 matTransfer = naturesFavourMat;
                 break;
             case "3":
-                matTransfer = taserMat;
+                matTransfer = waterBombMat;
                 break;
             case "4":
                 matTransfer = zapMat;
@@ -317,13 +317,13 @@ public class RandomisedAttacks : MonoBehaviour
                 matTransfer = vineWhipMat;
                 break;
             case "6":
-                matTransfer = tsunamiMat;
+                matTransfer = fireWallMat;
                 break;
             case "7":
-                matTransfer = waterBombMat;
+                matTransfer = taserMat;
                 break;
             case "8":
-                matTransfer = fireWallMat;
+                matTransfer = tsunamiMat;
                 break;
             case "9":
                 matTransfer = flamethrowerMat;
