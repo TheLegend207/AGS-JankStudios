@@ -8,13 +8,6 @@ public class ShopManager : MonoBehaviour
     private bool playerInRange = false;
     private bool isShopOpen = false;
 
-    void Start()
-    {
-        shopPanel.SetActive(false);
-        interactText.SetActive(false);
-        mainUI.SetActive(true);
-    }
-
     // Update is called once per frame
     void Update()
     {

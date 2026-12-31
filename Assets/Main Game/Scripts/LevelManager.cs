@@ -5,6 +5,7 @@ public class LevelManager : MonoBehaviour
     public int currentCurrency;
     public int enemyReward = 100;
     public TMPro.TMP_Text currencyText;
+    public TMPro.TMP_Text shopCurrencyText;
 
     void Start()
     {
@@ -23,6 +24,11 @@ public class LevelManager : MonoBehaviour
         if (currencyText != null)
         {
             currencyText.text = "$" + currentCurrency.ToString();
+        }
+
+        if (shopCurrencyText != null)
+        {
+            shopCurrencyText.text = "$" + currentCurrency.ToString();
         }
     }
 }

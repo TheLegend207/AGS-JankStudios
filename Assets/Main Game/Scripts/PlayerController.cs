@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -35,10 +34,16 @@ public class PlayerController : MonoBehaviour
     public GameObject logBook;
     private bool isLogBookOpen = false;
     public GameObject[] hudElements;
-
+    
+    // Player health
     public int maxHealth = 100;
     public int currentHealth;
-    public TMP_Text healthText;
+    public Image healthBarFill;
+    public GameObject highHealthSprite;
+    public GameObject lowHealthSprite;
+    [Range(0f, 1f)]
+    public float lowHealthPercent = 0.25f;
+
 
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0f;
@@ -262,10 +267,9 @@ public class PlayerController : MonoBehaviour
 
     private void UpdateHealthUI()
     {
-        if (healthText != null)
-        {
-            healthText.text = "+" + currentHealth;
-        }
+        healthBarFill.fillAmount = (float)currentHealth / maxHealth;
+        highHealthSprite.SetActive(healthBarFill.fillAmount > lowHealthPercent);
+        lowHealthSprite.SetActive(healthBarFill.fillAmount <= lowHealthPercent);
     }
 
     private void OnTriggerEnter(Collider other)
