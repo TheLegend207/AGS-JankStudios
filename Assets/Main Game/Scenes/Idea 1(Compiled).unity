@@ -1796,14 +1796,17 @@ MonoBehaviour:
   readyToDrawCard: 0
   readyToUseCard: 0
   cards:
-  - 1
-  - 2
-  - 3
-  - 4
-  - 5
-  - 6
+  - fireball
+  - naturesFavour
+  - waterBomb
+  - zap
+  - vineWhip
+  - fireWall
   drawRandomCard: 0
   selectedCard: 
+  cardToSwapOut: fireball
+  cardToSwapIn: taser
+  cardSwapArrayNumber: 0
   fireballCard: {fileID: 1721743290}
   naturesFavourCard: {fileID: 1794307577}
   taserCard: {fileID: 1212603955}
@@ -1820,12 +1823,12 @@ MonoBehaviour:
   manaBar: {fileID: 1633274798}
   fireballMat: {fileID: 2100000, guid: 35ab50a2e28d9fb45afe9acfe73a321d, type: 2}
   naturesFavourMat: {fileID: 2100000, guid: be0bda9fa977fdf40a40cabfdf41b033, type: 2}
-  taserMat: {fileID: 2100000, guid: e9891355296218941a7dd0881328702a, type: 2}
+  waterBombMat: {fileID: 2100000, guid: 5d768cfc43381e44a824691d084376c9, type: 2}
   zapMat: {fileID: 2100000, guid: 7e052686ad2bb544c9722d5564c87c60, type: 2}
   vineWhipMat: {fileID: 2100000, guid: ddd3170d408f1d145958f212f453fe8f, type: 2}
-  tsunamiMat: {fileID: 2100000, guid: 0e414f2d66629ff47bc14d6a9c16fc28, type: 2}
-  waterBombMat: {fileID: 2100000, guid: 5d768cfc43381e44a824691d084376c9, type: 2}
   fireWallMat: {fileID: 2100000, guid: 729fa17cd07fcd842a14a166de46a34f, type: 2}
+  taserMat: {fileID: 2100000, guid: e9891355296218941a7dd0881328702a, type: 2}
+  tsunamiMat: {fileID: 2100000, guid: 0e414f2d66629ff47bc14d6a9c16fc28, type: 2}
   flamethrowerMat: {fileID: 2100000, guid: fcfe8214e9c1eb742b1e8b2a09ac2504, type: 2}
   emptyMat: {fileID: 2100000, guid: 2ea115905631bce43b51195b649e111c, type: 2}
   matTransfer: {fileID: 0}
@@ -3267,7 +3270,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7761425053300776540, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8085759450354599319, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       propertyPath: m_LocalPosition.x

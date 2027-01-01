@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,9 +13,12 @@ public class RandomisedAttacks : MonoBehaviour
     [Header("Card Handling")]
     public bool readyToDrawCard;
     public bool readyToUseCard;
-    public string[] cards = { "1", "2", "3", "4", "5", "6"};
+    public string[] cards = { "fireball", "naturesFavour", "waterBomb", "zap", "vineWhip", "fireWall"};
     public int drawRandomCard;
     public string selectedCard;
+    public string cardToSwapOut;
+    public string cardToSwapIn;
+    public int cardSwapArrayNumber;
 
     [Header("Card Visuals")]
     public GameObject fireballCard;
@@ -38,12 +42,12 @@ public class RandomisedAttacks : MonoBehaviour
     [Header("Armsleeve System")]
     public Material fireballMat;
     public Material naturesFavourMat;
-    public Material taserMat;
+    public Material waterBombMat;
     public Material zapMat;
     public Material vineWhipMat;
-    public Material tsunamiMat;
-    public Material waterBombMat;
     public Material fireWallMat;
+    public Material taserMat;
+    public Material tsunamiMat;
     public Material flamethrowerMat;
     public Material emptyMat;
     public Material matTransfer;
@@ -59,6 +63,13 @@ public class RandomisedAttacks : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //TO REMOVE AFTER TESTING
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            SwapCard();
+        }
+        // ----------------------
+
         //Mana regen system using delta time (float) converted into mana (int)
         //manaRegenTimer = time elapsed, manaRegen = time to regen 1 mana
         manaRegenTimer += Time.deltaTime;
@@ -85,9 +96,10 @@ public class RandomisedAttacks : MonoBehaviour
                 readyToUseCard = true;
                 currentMana -= 10;
                 //Draws a random number from the array length, then draws the card name + info for that selected number
-                drawRandomCard = Random.Range(0, cards.Length);
+                drawRandomCard = UnityEngine.Random.Range(0, cards.Length);
                 selectedCard = cards[drawRandomCard];
-                Debug.Log(selectedCard); //can remove after
+                Debug.Log("drawn card number = " + drawRandomCard); //can remove after
+                Debug.Log("drawn card name = "+ selectedCard); //can remove after
                 UpdateManaUI();
                 ShowSelectedCard();
             }
@@ -120,47 +132,47 @@ public class RandomisedAttacks : MonoBehaviour
                 //Different effect when using the card based on which card is drawn (selectedCard)
                 switch (selectedCard)
                 {
-                    case "1":
+                    case "fireball":
                         print("Fireball");
                         Fireball();
                         ResetHand();
                         break;
-                    case "2":
+                    case "naturesFavour":
                         print("NaturesFavour");
                         NaturesFavour();
                         ResetHand();
                         break;
-                    case "3":
+                    case "waterBomb":
                         print("Water Bomb");
                         WaterBomb();
                         ResetHand();
                         break;
-                    case "4":
+                    case "zap":
                         print("Zap");
                         Zap();
                         ResetHand();
                         break;
-                    case "5":
+                    case "vineWhip":
                         print("VineWhip");
                         VineWhip();
                         ResetHand();
                         break;
-                    case "6":
+                    case "fireWall":
                         print("Fire Wall");
                         FireWall();
                         ResetHand();
                         break;
-                    case "7":
+                    case "taser":
                         print("Taser");
                         Taser();
                         ResetHand();
                         break;
-                    case "8":
+                    case "tsunami":
                         print("Tsunami");
                         Tsunami();
                         ResetHand();
                         break;
-                    case "9":
+                    case "flamethrower":
                         print("Flamethrower");
                         Flamethrower();
                         ResetHand();
@@ -206,39 +218,39 @@ public class RandomisedAttacks : MonoBehaviour
         //----------------------------------------
         if (matTransfer == fireballMat)
         {
-            selectedCard = "1";
+            selectedCard = "fireball";
         }
         else if (matTransfer == naturesFavourMat)
         {
-            selectedCard = "2";
+            selectedCard = "naturesFavour";
         }
         else if (matTransfer == waterBombMat)
         {
-            selectedCard = "3";
+            selectedCard = "waterBomb";
         }
         else if (matTransfer == zapMat)
         {
-            selectedCard = "4";
+            selectedCard = "zap";
         }
         else if (matTransfer == vineWhipMat)
         {
-            selectedCard = "5";
+            selectedCard = "vineWhip";
         }
         else if (matTransfer == fireWallMat)
         {
-            selectedCard = "6";
+            selectedCard = "fireWall";
         }
         else if (matTransfer == taserMat)
         {
-            selectedCard = "7";
+            selectedCard = "taser";
         }
         else if (matTransfer == tsunamiMat)
         {
-            selectedCard = "8";
+            selectedCard = "tsunami";
         }
         else if (matTransfer == flamethrowerMat)
         {
-            selectedCard = "9";
+            selectedCard = "flamethrower";
         }
         armSleeveHandler.UpdateSleeveCards();
         ShowSelectedCard();
@@ -248,31 +260,31 @@ public class RandomisedAttacks : MonoBehaviour
     {
         switch (selectedCard)
         {
-            case "1":
+            case "fireball":
                 fireballCard.SetActive(true);
                 break;
-            case "2":
+            case "naturesFavour":
                 naturesFavourCard.SetActive(true);
                 break;
-            case "3":
+            case "waterBomb":
                 waterBombCard.SetActive(true);
                 break;
-            case "4":
+            case "zap":
                 zapCard.SetActive(true);
                 break;
-            case "5":
+            case "vineWhip":
                 vineWhipCard.SetActive(true);
                 break;
-            case "6":
+            case "fireWall":
                 fireWallCard.SetActive(true);
                 break;
-            case "7":
+            case "taser":
                 taserCard.SetActive(true);
                 break;
-            case "8":
+            case "tsunami":
                 tsunamiCard.SetActive(true);
                 break;
-            case "9":
+            case "flamethrower":
                 flamethrowerCard.SetActive(true);
                 break;
         }
@@ -303,34 +315,40 @@ public class RandomisedAttacks : MonoBehaviour
     {
         switch (selectedCard)
         {
-            case "1":
+            case "fireball":
                 matTransfer = fireballMat;
                 break;
-            case "2":
+            case "naturesFavour":
                 matTransfer = naturesFavourMat;
                 break;
-            case "3":
+            case "waterBomb":
                 matTransfer = waterBombMat;
                 break;
-            case "4":
+            case "zap":
                 matTransfer = zapMat;
                 break;
-            case "5":
+            case "vineWhip":
                 matTransfer = vineWhipMat;
                 break;
-            case "6":
+            case "fireWall":
                 matTransfer = fireWallMat;
                 break;
-            case "7":
+            case "taser":
                 matTransfer = taserMat;
                 break;
-            case "8":
+            case "tsunami":
                 matTransfer = tsunamiMat;
                 break;
-            case "9":
+            case "flamethrower":
                 matTransfer = flamethrowerMat;
                 break;
         }
+    }
+
+    void SwapCard()
+    {
+        cardSwapArrayNumber = Array.IndexOf(cards, cardToSwapOut);
+        cards[cardSwapArrayNumber] = cardToSwapIn;
     }
 
     //Card functions
