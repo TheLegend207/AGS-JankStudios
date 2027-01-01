@@ -16,10 +16,11 @@ public class ShopManager : MonoBehaviour
     public TMP_Text titleText;
     public Image[] slotImages;
     public Sprite[] cardSprites;
-    private int newCard;
+    private int newCardNum;
+    private string newCard;
 
     private string[]
-        cardNames = { "Fireball", "Natures Favour", "Water Bomb", "Zap", "Vine Whip", "Fire Wall", "Taser", "Tsunami", "Flamethrower" };
+        cardNames = { "fireball", "naturesFavour", "waterBomb", "zap", "vineWhip", "fireWall", "taser", "tsunami", "flamethrower" };
 
     // Update is called once per frame
     void Update()
@@ -85,14 +86,17 @@ public class ShopManager : MonoBehaviour
 
     public void OpenReplacePanel(int cardNumber)
     {
-        newCard = cardNumber;
-        titleText.text = "Replace which card with " + cardNames[newCard - 1] + "?";
+        newCardNum = cardNumber;
+        titleText.text = "Replace which card with " + cardNames[newCardNum - 1] + "?";
 
         //Shows the pictures of the 6 cards currently in rotation
         for (int i = 0; i < slotImages.Length; i++)
         {
-            int currentCard = int.Parse(randomisedAttacks.cards[i]);
-            slotImages[i].sprite = cardSprites[currentCard - 1];
+            string currentCard = randomisedAttacks.cards[i];
+
+            int cardIndex = System.Array.IndexOf(cardNames, currentCard);
+
+                slotImages[i].sprite = cardSprites[cardIndex];
         }
 
         replacePanel.SetActive(true);
@@ -101,7 +105,8 @@ public class ShopManager : MonoBehaviour
     //NEW: called by the 6 buttons, slot is 0 to 5
     public void ReplaceCard(int slot)
     {
-        randomisedAttacks.cards[slot] = newCard.ToString();
+        newCard = cardNames[newCardNum - 1];
+        randomisedAttacks.cards[slot] = newCard;
         replacePanel.SetActive(false);
     }
 }   
