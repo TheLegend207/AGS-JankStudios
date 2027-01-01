@@ -1055,14 +1055,25 @@ MonoBehaviour:
   playerCamera: {fileID: 1430039198}
   walkSpeed: 6
   runSpeed: 15
+  dashSpeed: 25
+  dashDuration: 0.3
+  dashCooldown: 1
   jumpPower: 7
   gravity: 10
   currentSpeed: 0
   lookSpeed: 2
   lookXLimit: 45
+  dashSound: {fileID: 0}
+  dashStatus: {fileID: 0}
+  logBook: {fileID: 0}
+  hudElements: []
   maxHealth: 100
   currentHealth: 0
-  healthText: {fileID: 0}
+  healthBar: {fileID: 0}
+  highHealthSprite: {fileID: 0}
+  lowHealthSprite: {fileID: 0}
+  lowHealthPercent: 0.25
+  shieldActive: 0
 --- !u!143 &1940679753
 CharacterController:
   m_ObjectHideFlags: 0

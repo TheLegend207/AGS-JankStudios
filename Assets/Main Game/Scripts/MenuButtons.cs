@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MenuButtons : MonoBehaviour
 {
-    public void Start()
+    public void StartButton()
     {
         SceneManager.LoadScene("Level 1");
     }
