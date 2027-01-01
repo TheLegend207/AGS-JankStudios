@@ -1868,6 +1868,24 @@ MonoBehaviour:
   cardHolder2Renderer: {fileID: 1329523276}
   cardHolder3Renderer: {fileID: 800019048}
   randomisedAttacks: {fileID: 291901828}
+--- !u!114 &291901833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 291901827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d3e0d93ff32d01340912123823191a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StatusEffects
+  burn: 0
+  slow: 0
+  burnTick: 0
+  burnTimer: 0
+  slowTimer: 0
+  playerController: {fileID: 291901830}
 --- !u!1 &303105094
 GameObject:
   m_ObjectHideFlags: 0
@@ -3328,6 +3346,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5512304884146467163, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
       insertIndex: -1
       addedObject: {fileID: 291901832}
+    - targetCorrespondingSourceObject: {fileID: 5512304884146467163, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 291901833}
   m_SourcePrefab: {fileID: 100100000, guid: 43f69002cd3085f498a386df2fcf0e04, type: 3}
 --- !u!1 &540234782
 GameObject:
